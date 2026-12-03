@@ -1,0 +1,15 @@
+numpy==1.26.4
+scipy>=1.11
+pandas==2.3.3
+scikit-learn==1.8.0
+joblib
+torch==2.6.0
+torchaudio
+transformers
+huggingface_hub
+praat-parselmouth==0.4.7
+phonemizer-fork==3.3.2
+espeakng-loader==0.2.4
+soundfile==0.14.0
+pyarrow==18.1.0
+matplotlib==3.10.8

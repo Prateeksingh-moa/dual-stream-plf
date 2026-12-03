@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+data/
+runs/
+logs/
+*.pt
+*.npz
+*.parquet
+*.wav
+*.opus
+*_preds.csv
