@@ -5,6 +5,7 @@ data/
 runs/
 logs/
 *.pt
+!weights/*.pt
 *.npz
 *.parquet
 *.wav

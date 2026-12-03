@@ -64,8 +64,30 @@ scripts/
   make_arch_figure.py   architecture figure
   *_torgo*, run_dual_*.sh English pilot on TORGO (LibriSpeech-trained PLFs)
 results/              metrics (JSON) for every experiment
+weights/              trained Dutch PLF models (MLS Dutch)
 figures/              architecture figure (PDF / SVG / PNG)
 ```
+
+## Pretrained weights (`weights/`)
+
+PLF models trained on MLS Dutch (public data; no COPAS data involved). Load with `PLF_LANG=nl`.
+
+| File | Model | Notes |
+|---|---|---|
+| `xlsr_plf_head_nl.pt` | XLS-R PLF head (final) | on XLS-R-300M layer 17; Dutch dev phone error 0.12 |
+| `xlsr_plf_head_nl_it0.pt` | XLS-R PLF head, iteration 0 | trained on the CTC bootstrap alignment (ablation) |
+| `logmel_plf_cnn_nl.pt` | baseline log-mel CNN PLF model | re-implementation of Thienpondt et al.; dev phone error 0.49 |
+
+```python
+import torch                                   # run with PLF_LANG=nl
+from plf.w2v_plf import W2VPLFHead
+ck = torch.load("weights/xlsr_plf_head_nl.pt", map_location="cpu", weights_only=False)
+head = W2VPLFHead(d_in=ck["d_in"]); head.load_state_dict(ck["model"]); head.eval()
+# input: XLS-R-300M hidden states of layer ck["layer"] (17), shape (T, 1024) -> head(h)["plf"]: (T, 21)
+```
+
+The XLS-R backbone itself is the public `facebook/wav2vec2-xls-r-300m`. The dual-stream model is trained
+per cross-validation fold on COPAS and is not distributed.
 
 ## Setup
 
